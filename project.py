@@ -2,6 +2,7 @@ print("===================================")
 print("      WELCOME TO CRICKET SHOP")
 print("===================================")
 
+cart = []
 total = 0
 
 while True:
@@ -20,38 +21,38 @@ while True:
 
     choice = int(input("Enter your choice (1-10): "))
 
-    if choice == 1:
-        print("You bought: Cricket Bat")
-        total += 2500
-    elif choice == 2:
-        print("You bought: Cricket Ball")
-        total += 200
-    elif choice == 3:
-        print("You bought: Gloves")
-        total += 500
-    elif choice == 4:
-        print("You bought: Helmet")
-        total += 800
-    elif choice == 5:
-        print("You bought: Pads")
-        total += 1200
-    elif choice == 6:
-        print("You bought: Shoes")
-        total += 1500
-    elif choice == 7:
-        print("You bought: Kit Bag")
-        total += 1800
-    elif choice == 8:
-        print("You bought: Stumps Set")
-        total += 700
-    elif choice == 9:
-        print("You bought: Cap")
-        total += 150
-    elif choice == 10:
+    if choice == 10:
         break
+
+    quantity = int(input("Enter quantity: "))
+
+    if choice == 1:
+        item, price = "Cricket Bat", 2500
+    elif choice == 2:
+        item, price = "Cricket Ball", 200
+    elif choice == 3:
+        item, price = "Gloves", 500
+    elif choice == 4:
+        item, price = "Helmet", 800
+    elif choice == 5:
+        item, price = "Pads", 1200
+    elif choice == 6:
+        item, price = "Shoes", 1500
+    elif choice == 7:
+        item, price = "Kit Bag", 1800
+    elif choice == 8:
+        item, price = "Stumps Set", 700
+    elif choice == 9:
+        item, price = "Cap", 150
     else:
-        print("Invalid choice! Please enter a number between 1–10.")
+        print("Invalid choice! Please enter between 1–10.")
         continue
+
+    amount = price * quantity
+    total += amount
+    cart.append((item, quantity, amount))
+
+    print(f"You bought {quantity} quantities of {item} (Total Rs{amount})")
 
     more = input("Do you want to buy more items? (yes/no): ").lower()
     if more != "yes":
@@ -60,12 +61,32 @@ while True:
 discount = total * 0.05
 final_amount = total - discount
 
+print("\n----------- PAYMENT OPTIONS -----------")
+print("1. Cash")
+print("2. UPI")
+print("3. Credit/Debit Card")
+print("--------------------------------------")
+pay_choice = int(input("Select payment method (1-3): "))
+
+if pay_choice == 1:
+    payment_method = "Cash"
+elif pay_choice == 2:
+    payment_method = "UPI"
+elif pay_choice == 3:
+    payment_method = "Credit/Debit Card"
+else:
+    payment_method = "Unknown"
+
 print("\n===================================")
 print("               BILL")
 print("===================================")
+for item, qty, amt in cart:
+    print(f"{item:15} x{qty:<3} = Rs{amt}")
+print("-----------------------------------")
 print(f"Total Amount:    Rs{total}")
 print(f"Discount (5%):   Rs{discount}")
 print(f"Final Amount:    Rs{final_amount}")
+print(f"Payment Method:  {payment_method}")
 print("===================================")
 print("Thank you for shopping with Cricket Shop!")
 print("Visit again!")
