@@ -19,12 +19,20 @@ while True:
     print("10. Exit")
     print("-----------------------------")
 
-    choice = int(input("Enter your choice (1-10): "))
+    try:
+        choice = int(input("Enter your choice (1-10): "))
+    except ValueError:
+        print("Invalid input! Please enter a number between 1–10.")
+        continue
 
     if choice == 10:
         break
 
-    quantity = int(input("Enter quantity: "))
+    try:
+        quantity = int(input("Enter quantity: "))
+    except ValueError:
+        print("Invalid quantity! Please enter a number.")
+        continue
 
     if choice == 1:
         item, price = "Cricket Bat", 2500
@@ -58,15 +66,21 @@ while True:
     if more != "yes":
         break
 
-discount = total * 0.05
-final_amount = total - discount
+# -------------------------------
+# PAYMENT SECTION
+# -------------------------------
 
 print("\n----------- PAYMENT OPTIONS -----------")
 print("1. Cash")
 print("2. UPI")
 print("3. Credit/Debit Card")
 print("--------------------------------------")
-pay_choice = int(input("Select payment method (1-3): "))
+
+try:
+    pay_choice = int(input("Select payment method (1-3): "))
+except ValueError:
+    print("Invalid input! Defaulting to Cash.")
+    pay_choice = 1
 
 if pay_choice == 1:
     payment_method = "Cash"
@@ -76,6 +90,9 @@ elif pay_choice == 3:
     payment_method = "Credit/Debit Card"
 else:
     payment_method = "Unknown"
+
+discount = total * 0.05
+final_amount = total - discount
 
 print("\n===================================")
 print("               BILL")
